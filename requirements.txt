@@ -1,0 +1,9 @@
+Django>=4.2,<5
+scikit-learn
+pandas
+numpy
+joblib
+gunicorn
+whitenoise
+dj-database-url
+psycopg2-binary

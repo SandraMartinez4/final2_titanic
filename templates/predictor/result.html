@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Resultado - Predicción Titanic</title>
+  <style>
+    body { background: linear-gradient(135deg,#093028,#237A57); font-family:'Segoe UI',Arial,sans-serif; color:#fff; display:flex;justify-content:center;align-items:center;height:100vh;margin:0; }
+    .container { background: rgba(255,255,255,0.06); padding:2rem 2.5rem; border-radius:14px; width:420px; text-align:center; }
+    h1 { color:#89cff0; margin-bottom:1rem; }
+    .box { background: rgba(255,255,255,0.08); padding:1rem; border-radius:10px; color:#fff; font-weight:700; margin:0.8rem 0; }
+    .prob { font-size:2rem; color:#06283D; background:#89cff0; display:inline-block; padding:0.5rem 1rem; border-radius:8px; }
+    a { color:#89cff0; font-weight:bold; text-decoration:none; display:inline-block; margin-top:1rem; }
+    .error { background: rgba(255,0,0,0.25); padding:0.8rem; border-radius:8px; color:#fff; font-weight:700; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Resultado</h1>
+    {% if error %}
+      <div class="error">{{ error }}</div>
+    {% else %}
+      <div class="box">Probabilidad de sobrevivir:</div>
+      <div class="prob">{{ probability }}%</div>
+      <div class="box" style="margin-top:12px;">Predicción: {{ prediction }}</div>
+    {% endif %}
+    <a href="{% url 'input' %}">Volver</a>
+  </div>
+</body>
+</html>
